@@ -5,7 +5,7 @@ const items = [];
 let running = false;
 
 for (const [family, file, weight] of [['Neucha', 'Neucha', 400], ['Atkinson', 'Atkinson', 400], ['Atkinson', 'AtkinsonSemiBold', 600]]) {
-  const face = new FontFace(family, `url(fonts/${file}.ttf)`, { weight });
+  const face = new FontFace(family, getFontBytes(file), { weight });
   face.load().then((f) => document.fonts.add(f)).catch(() => {});
 }
 
@@ -53,7 +53,6 @@ async function run() {
     item.state = 'working'; item.total = 0; render();
     const mine = item.job = {};
     try {
-      await fontsReady;
       const result = await noteToPdf({ main: item.main, assets: new Map(item.assets) }, {
         ...settings(), title: item.name, onProgress: (done, total) => { item.done = done; item.total = total; render(); },
       });
@@ -112,12 +111,6 @@ function showView() {
 }
 addEventListener('hashchange', showView);
 showView();
-
-// The "Inside a Saber file" page lives in its own file.
-fetch('format.html')
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-  .then((html) => { $('format').outerHTML = html; showView(); })
-  .catch((e) => { console.error(e); $('format').textContent = 'This page couldn’t be loaded.'; });
 
 let depth = 0;
 const over = (on) => document.body.classList.toggle('over', on);
