@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "vendor": "node scripts/vendor.mjs"
   },
   "dependencies": {
     "@cantoo/fontkit": "^2.0.12",

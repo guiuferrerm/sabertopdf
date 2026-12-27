@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: sabertopdf
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./public
