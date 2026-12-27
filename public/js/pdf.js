@@ -7,9 +7,16 @@ const A4_WIDTH = 595.28;
 const SABER = { version: '1.38.0', format: 19 }; // what this converter was checked against
 
 /* ---------- Fonts ---------- */
-const FONT_FILES = JSON.parse(document.getElementById('font-data').textContent); // name -> base64 deflate
+const FONT_NAMES = ['Neucha', 'Dekko', 'DejaVuSans', 'FiraMono', 'FiraMonoBold', 'Atkinson', 'AtkinsonMedium', 'AtkinsonSemiBold'];
 const fontBytes = {};
-const getFontBytes = (name) => (fontBytes[name] ??= fflate.inflateSync(base64Bytes(FONT_FILES[name])));
+const getFontBytes = (name) => fontBytes[name];
+// Downloaded once when the page opens; conversion waits for this.
+const fontsReady = Promise.all(FONT_NAMES.map(async (name) => {
+  const response = await fetch(`fonts/${name}.ttf`);
+  if (!response.ok) throw new Error(`Font ${name} could not be loaded (${response.status})`);
+  fontBytes[name] = new Uint8Array(await response.arrayBuffer());
+}));
+fontsReady.catch(console.error); // reported to the user when a note is converted
 
 const FONT_FEATURES = { liga: false, clig: false, calt: false, dlig: false };
 

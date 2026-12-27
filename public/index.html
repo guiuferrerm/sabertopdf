@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#ffc800">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc800'/%3E%3Cpath d='M5 21c5-15 9-15 8-5s4 8 6 0 5-6 8-3' fill='none' stroke='%2316181d' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- No network access at all: notes cannot leave this page. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src blob: data:">
-<style>/*CSS*/</style>
+<!-- The page may only talk to its own site, never to other servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <nav class="views" aria-label="Pages"><a href="#convert">Converter</a><a href="#format">Inside a Saber file</a></nav>
@@ -48,7 +48,7 @@
     </fieldset>
   </form>
 </main>
-<!--FORMAT-->
+<main id="format" hidden></main>
 <footer>
   <section>
     <h2>Use at your own risk</h2>
@@ -56,19 +56,24 @@
   </section>
   <section>
     <h2>Your notes stay with you</h2>
-    <p>Conversion happens in your browser. Nothing is uploaded, and there are no cookies or tracking. The page is set to block its own connections, so it couldn’t send your notes anywhere.</p>
+    <p>Conversion happens in your browser. Nothing is uploaded, and there are no cookies or tracking. The page is set to block connections to other sites.</p>
   </section>
   <section>
     <h2>About</h2>
     <p>An unofficial tool, not affiliated with the Saber project. Last checked against Saber 1.38.0 in December 2026. Notes from a newer format still convert, with a warning.</p>
   </section>
-  <details><summary>Open-source licences</summary><!--LICENCES--></details>
+  <p><a href="licences.html" target="_blank">Open-source licences</a></p>
 </footer>
 <noscript>This page needs JavaScript to convert notes.</noscript>
-<!--LIBS-->
-<script type="application/json" id="font-data">/*FONTS*/</script>
-<script>
-/*APP*/
-</script>
+<script src="vendor/pdf-lib.js"></script>
+<script src="vendor/fontkit.js"></script>
+<script src="vendor/fflate.js"></script>
+<script src="vendor/jsPDF.js"></script>
+<script src="vendor/svg2pdf.js"></script>
+<script src="js/note.js"></script>
+<script src="js/stroke.js"></script>
+<script src="js/text.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
