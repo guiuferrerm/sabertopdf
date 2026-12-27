@@ -1,0 +1,16 @@
+{
+  "name": "saber-to-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "2.11.1",
+    "fflate": "0.8.2",
+    "jspdf": "4.2.1",
+    "svg2pdf.js": "2.10.0"
+  }
+}

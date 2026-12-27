@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saber to PDF</title>
+<meta name="description" content="Turns notes from the Saber app (.sba) into PDFs with sharp vector handwriting and selectable text. Runs entirely in your browser.">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc800'/%3E%3Cpath d='M5 21c5-15 9-15 8-5s4 8 6 0 5-6 8-3' fill='none' stroke='%2316181d' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network access at all: notes cannot leave this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src blob: data:">
+<style>/*CSS*/</style>
+</head>
+<body>
+<nav class="views" aria-label="Pages"><a href="#convert">Converter</a><a href="#format">Inside a Saber file</a></nav>
+<main id="convert">
+  <header>
+    <h1>Saber notes to vector PDF</h1>
+    <p>Handwriting stays sharp at any zoom, and typed text stays selectable. Your notes never leave this device.</p>
+  </header>
+
+  <section class="sheet" id="sheet" aria-label="Notes to convert">
+    <p class="version"><strong>Works with Saber 1.38.0</strong> <span>Note format 19 and older</span></p>
+    <div class="drop" id="drop">
+      <svg class="stroke" viewBox="0 0 420 90" aria-hidden="true"><path id="ink"/></svg>
+      <label class="button" for="files">Choose notes</label>
+      <input type="file" id="files" multiple>
+      <p id="hint">or drop .sba files here</p>
+    </div>
+    <ul id="list" aria-live="polite"></ul>
+    <div class="all" id="all" hidden><button class="button" id="download-all" type="button">Download all as .zip</button></div>
+  </section>
+
+  <form id="options">
+    <fieldset>
+      <legend>Page size</legend>
+      <label><input type="radio" name="size" id="size-a4" value="a4" checked> A4 width, for printing</label>
+      <label><input type="radio" name="size" id="size-saber" value="saber"> Same as Saber’s own export</label>
+    </fieldset>
+    <fieldset>
+      <legend>Line up typed text as in Saber for</legend>
+      <label><input type="radio" name="text" id="text-windows" value="windows"> Windows</label>
+      <label><input type="radio" name="text" id="text-other" value="other"> Android, iOS, Mac or Linux</label>
+    </fieldset>
+    <fieldset>
+      <legend>Paper</legend>
+      <label><input type="checkbox" id="paper" checked> Keep lines, grid and paper colour</label>
+    </fieldset>
+  </form>
+</main>
+<!--FORMAT-->
+<footer>
+  <section>
+    <h2>Use at your own risk</h2>
+    <p>This page was mostly created by AI. It’s provided as is, without any guarantee, and the publisher takes no responsibility for errors, lost data or any other inconvenience it may cause. Check each PDF and keep your original notes.</p>
+  </section>
+  <section>
+    <h2>Your notes stay with you</h2>
+    <p>Conversion happens in your browser. Nothing is uploaded, and there are no cookies or tracking. The page is set to block its own connections, so it couldn’t send your notes anywhere.</p>
+  </section>
+  <section>
+    <h2>About</h2>
+    <p>An unofficial tool, not affiliated with the Saber project. Last checked against Saber 1.38.0 in December 2026. Notes from a newer format still convert, with a warning.</p>
+  </section>
+  <details><summary>Open-source licences</summary><!--LICENCES--></details>
+</footer>
+<noscript>This page needs JavaScript to convert notes.</noscript>
+<!--LIBS-->
+<script type="application/json" id="font-data">/*FONTS*/</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<main id="format" hidden>
+  <header>
+    <h1>Inside a Saber file</h1>
+    <p>An .sba file is a zip archive. Rename one to .zip and you can open it: the note is one file, and every picture or PDF you added sits beside it.</p>
+  </header>
+
+  <section class="card">
+    <h2>One archive, two kinds of file</h2>
+    <div class="zip">
+      <strong>My note.sba</strong>
+      <div class="file">
+        <strong><code>main.sbn2</code></strong><span>The note itself, stored as BSON (JSON in binary form)</span>
+        <ul>
+          <li>Note settings: format version, paper colour, line pattern</li>
+          <li>Page 1: strokes, typed text, pictures, background</li>
+          <li>Page 2: the same again, and so on</li>
+        </ul>
+      </div>
+      <div class="assets">
+        <div class="file asset"><strong><code>main.sbn2.0</code></strong><span>First attachment, such as a photo</span></div>
+        <div class="file asset"><strong><code>main.sbn2.1</code></strong><span>Second attachment, such as an imported PDF</span></div>
+      </div>
+    </div>
+    <p>Attachments have no names, only numbers. Where a page shows a picture, it stores the number, so <code>a: 1</code> means “use <code>main.sbn2.1</code>”. Ten pages of the same PDF share one attachment.</p>
+  </section>
+
+  <section class="card">
+    <h2>The note and its pages</h2>
+    <p>Field names are one or two letters to keep files small. A page is normally 1000 units wide and 1400 high, measured from the top left corner.</p>
+    <table>
+      <thead><tr><th>In the note</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>v</code></td><td>Format version, now 19</td></tr>
+        <tr><td><code>b</code>, <code>p</code></td><td>Paper colour, and pattern: lined, college, grid, dots, staffs, tablature or cornell</td></tr>
+        <tr><td><code>l</code>, <code>lt</code></td><td>Distance between lines, which also sets the text size, and line thickness</td></tr>
+        <tr><td><code>z</code></td><td>The list of pages</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>In a page</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>w</code>, <code>h</code></td><td>Width and height</td></tr>
+        <tr><td><code>s</code></td><td>Strokes: everything drawn by hand</td></tr>
+        <tr><td><code>q</code></td><td>Typed text</td></tr>
+        <tr><td><code>i</code></td><td>Pictures: position, size and attachment number</td></tr>
+        <tr><td><code>b</code></td><td>Background, which is how an imported PDF page is stored</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Handwriting is stored as movement, not as a picture</h2>
+    <p>Each stroke keeps its pen (<code>ty</code>), colour (<code>c</code>), size (<code>s</code>) and the path your pen took (<code>p</code>). Every point on that path takes 12 bytes, or 8 when there is no pressure:</p>
+    <div class="bytes"><div><strong>x</strong><span>4 bytes</span></div><div><strong>y</strong><span>4 bytes</span></div><div><strong>pressure</strong><span>4 bytes</span></div></div>
+    <p>The shape of the ink isn’t in the file. Saber works it out each time from the points: more pressure makes the line wider. This converter does the same calculation and writes the outline to the PDF as curves, which is why it stays sharp. Circles and rectangles from the shape pen are stored as plain measurements instead of points.</p>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Typed text</h2>
+      <p>Text is a list of pieces, each with its own styling. This is the Quill Delta format:</p>
+      <pre><code>[
+  { "insert": "Title",
+    "attributes": { "bold": true } },
+  { "insert": "\n",
+    "attributes": { "header": 1 } },
+  { "insert": "Some text\n" }
+]</code></pre>
+      <p>Styles for a whole line, such as headings and lists, are attached to the line break that ends it. Line breaks from wrapping aren’t stored, so the font decides where lines end.</p>
+    </section>
+    <section class="card">
+      <h2>What gets drawn first</h2>
+      <p>Later layers cover earlier ones:</p>
+      <ol class="order">
+        <li>Paper colour and lines</li>
+        <li>Page background, such as an imported PDF</li>
+        <li>Typed text</li>
+        <li>Pictures</li>
+        <li>Highlighter, blended so what’s under it stays readable</li>
+        <li>Fountain pen, ballpoint, pencil, then shape pen</li>
+      </ol>
+      <p>On pages with a background, Saber leaves out the paper lines.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>How it got here</h2>
+    <table>
+      <thead><tr><th>Extension</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>.sbn</code></td><td>The oldest format, plain JSON text</td></tr>
+        <tr><td><code>.sbn2</code></td><td>The same content as BSON. This is what Saber keeps on your device. Until format 19, attachments were stored inside it</td></tr>
+        <tr><td><code>.sba</code></td><td>Added in format 19 for sharing: the .sbn2 and its attachments zipped into one file</td></tr>
+      </tbody>
+    </table>
+    <p>Described from the source code of Saber 1.38.0. It’s open source: <a href="https://github.com/saber-notes/saber" target="_blank" rel="noopener">github.com/saber-notes/saber</a>.</p>
+  </section>
+</main>
